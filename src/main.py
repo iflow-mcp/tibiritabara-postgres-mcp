@@ -9,9 +9,9 @@ import yaml
 from mcp.server.fastmcp import FastMCP
 from psycopg.rows import dict_row
 
-from utils.config import get_config
-from utils.db import get_db_connection
-from utils.types import Column, DatabaseSummary, Table, TableSummary
+from src.utils.config import get_config
+from src.utils.db import get_db_connection
+from src.utils.types import Column, DatabaseSummary, Table, TableSummary
 
 config = get_config()
 
@@ -186,3 +186,12 @@ def prompt_query_database(schema: str, table: str) -> str:
         table: The name of the table
     """
     return f"Please bring me the data from the table `{table}` in the schema `{schema}`"
+
+
+def main():
+    """Main entry point for the FastMCP server."""
+    mcp.run()
+
+
+if __name__ == "__main__":
+    main()
